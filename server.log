@@ -1,0 +1,466 @@
+
+> stripe-test-page@0.1.0 dev
+> next dev --turbopack
+
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /Users/jackylzhou/Documents/claude_project/unit_test/package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * /Users/jackylzhou/Documents/claude_project/unit_test/stripe-test-page/package-lock.json
+
+   ▲ Next.js 15.5.2 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://10.31.56.15:3000
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 615ms
+ ○ Compiling /api/test-webhook ...
+ ✓ Compiled /api/test-webhook in 585ms
+Test webhook received: { test: true }
+ POST /api/test-webhook 200 in 2163ms
+ ✓ Compiled /api/create-test-order in 53ms
+Creating test order with data: {
+  user_id: 'test_user',
+  stripe_payment_intent_id: 'pi_test_test_session_123',
+  amount: 10,
+  currency: 'usd',
+  status: 'succeeded',
+  metadata: {
+    session_id: 'test_session_123',
+    customer_email: 'test@example.com',
+    product_id: 'prod_test',
+    product_name: 'Test Product'
+  }
+}
+Error creating test order: {
+  code: '22P02',
+  details: null,
+  hint: null,
+  message: 'invalid input syntax for type uuid: "test_user"'
+}
+ POST /api/create-test-order 500 in 526ms
+Creating test order with data: {
+  user_id: '00000000-0000-0000-0000-000000000000',
+  stripe_payment_intent_id: 'pi_test_test_session_123',
+  amount: 10,
+  currency: 'usd',
+  status: 'succeeded',
+  metadata: {
+    session_id: 'test_session_123',
+    customer_email: 'test@example.com',
+    product_id: 'prod_test',
+    product_name: 'Test Product'
+  }
+}
+Test order created successfully: [
+  {
+    id: '7447b44f-0456-45ad-85ef-be39a6d0cb51',
+    user_id: '00000000-0000-0000-0000-000000000000',
+    stripe_payment_intent_id: 'pi_test_test_session_123',
+    amount: 10,
+    currency: 'usd',
+    status: 'succeeded',
+    metadata: {
+      product_id: 'prod_test',
+      session_id: 'test_session_123',
+      product_name: 'Test Product',
+      customer_email: 'test@example.com'
+    },
+    created_at: '2025-09-01T12:45:26.20477+00:00',
+    updated_at: '2025-09-01T12:45:26.20477+00:00'
+  }
+]
+ POST /api/create-test-order 200 in 491ms
+ ✓ Compiled /api/get-orders in 46ms
+ GET /api/get-orders?session_id=test_session_123 200 in 486ms
+ ○ Compiling / ...
+ ✓ Compiled / in 2.2s
+ GET / 200 in 2346ms
+ ✓ Compiled /success in 140ms
+ GET /success?session_id=cs_test_a1HwNcxkwG5lIICFNIF52ZW0p504njeKLgwxSYiGb9Zu4iW3aRpCBkrDht 200 in 190ms
+ ✓ Compiled /favicon.ico in 89ms
+ GET /favicon.ico?favicon.0b3bf435.ico 200 in 324ms
+ GET /api/get-orders?session_id=cs_test_a1HwNcxkwG5lIICFNIF52ZW0p504njeKLgwxSYiGb9Zu4iW3aRpCBkrDht 200 in 1629ms
+ GET / 200 in 61ms
+ ✓ Compiled /api/products in 61ms
+ GET /api/products 200 in 551ms
+ GET / 200 in 55ms
+ GET /favicon.ico?favicon.0b3bf435.ico 200 in 232ms
+ GET /api/products 200 in 404ms
+ ✓ Compiled /api/create-checkout-session in 133ms
+ GET /api/products 200 in 505ms
+ POST /api/create-checkout-session 200 in 1515ms
+ GET /success?session_id=cs_test_a1DtWgVHfIdnZBJkzVFJUiYH6RQ6U9m3P0KqUVfZBQdckxsgahBsc6I5C9 200 in 56ms
+ GET /api/get-orders?session_id=cs_test_a1DtWgVHfIdnZBJkzVFJUiYH6RQ6U9m3P0KqUVfZBQdckxsgahBsc6I5C9 200 in 469ms
+ GET /success?session_id=cs_test_a1DtWgVHfIdnZBJkzVFJUiYH6RQ6U9m3P0KqUVfZBQdckxsgahBsc6I5C9 200 in 58ms
+ GET /favicon.ico?favicon.0b3bf435.ico 200 in 252ms
+ GET /api/get-orders?session_id=cs_test_a1DtWgVHfIdnZBJkzVFJUiYH6RQ6U9m3P0KqUVfZBQdckxsgahBsc6I5C9 200 in 1878ms
+ GET / 200 in 50ms
+ GET /api/products 200 in 502ms
+ GET /api/products 200 in 440ms
+ GET /api/products 200 in 379ms
+ POST /api/create-checkout-session 200 in 1245ms
+   Reload env: .env.local
+ GET / 200 in 151ms
+ GET /api/products 200 in 566ms
+ GET / 200 in 58ms
+ GET /favicon.ico?favicon.0b3bf435.ico 200 in 258ms
+ GET /api/products 200 in 447ms
+ GET /api/products 200 in 435ms
+ POST /api/create-checkout-session 200 in 1361ms
+ ✓ Compiled /api/webhooks in 82ms
+Unhandled event type: charge.succeeded
+ POST /api/webhooks 200 in 329ms
+ POST /api/webhooks 200 in 238ms
+Processing checkout.session.completed: {
+  session_id: 'cs_test_a1UAlb3ApZ6vjpNDuaRr0mLfELsBOfNc7NoG6bgE5lSxr3svrNC5w7hNeS',
+  payment_intent: 'pi_3S2XJs2O8MkMqWfo1K3inarr',
+  customer: null,
+  amount_total: 999,
+  currency: 'usd',
+  payment_status: 'paid',
+  status: 'complete',
+  metadata: {
+    product_id: 'c51880b4-e36d-4f2c-af2d-a964149ca631',
+    product_name: 'Basic Plan'
+  },
+  customer_details: {
+    address: {
+      city: null,
+      country: 'SG',
+      line1: null,
+      line2: null,
+      postal_code: null,
+      state: null
+    },
+    email: '541402349@qq.com',
+    name: 'NANGUANG ZHOU',
+    phone: null,
+    tax_exempt: 'none',
+    tax_ids: []
+  }
+}
+Creating order with data: {
+  user_id: 'anonymous',
+  stripe_payment_intent_id: 'pi_3S2XJs2O8MkMqWfo1K3inarr',
+  amount: 9.99,
+  currency: 'usd',
+  status: 'succeeded',
+  metadata: {
+    session_id: 'cs_test_a1UAlb3ApZ6vjpNDuaRr0mLfELsBOfNc7NoG6bgE5lSxr3svrNC5w7hNeS',
+    customer_email: '541402349@qq.com',
+    product_id: 'c51880b4-e36d-4f2c-af2d-a964149ca631',
+    product_name: 'Basic Plan'
+  }
+}
+PaymentIntent pi_3S2XJs2O8MkMqWfo1K3inarr succeeded
+ POST /api/webhooks 200 in 539ms
+Error creating order from checkout session: {
+  code: '22P02',
+  details: null,
+  hint: null,
+  message: 'invalid input syntax for type uuid: "anonymous"'
+}
+Error details: {
+  message: 'invalid input syntax for type uuid: "anonymous"',
+  code: '22P02',
+  details: null,
+  hint: null
+}
+ POST /api/webhooks 200 in 896ms
+Unhandled event type: charge.updated
+ POST /api/webhooks 200 in 238ms
+ GET /success?session_id=cs_test_a1UAlb3ApZ6vjpNDuaRr0mLfELsBOfNc7NoG6bgE5lSxr3svrNC5w7hNeS 200 in 69ms
+ GET /api/get-orders?session_id=cs_test_a1UAlb3ApZ6vjpNDuaRr0mLfELsBOfNc7NoG6bgE5lSxr3svrNC5w7hNeS 200 in 451ms
+ GET / 200 in 47ms
+ GET /api/products 200 in 657ms
+ GET /api/products 200 in 404ms
+Unhandled event type: product.created
+ POST /api/webhooks 200 in 278ms
+Unhandled event type: price.created
+ POST /api/webhooks 200 in 237ms
+Unhandled event type: charge.succeeded
+ POST /api/webhooks 200 in 231ms
+ POST /api/webhooks 200 in 223ms
+Processing checkout.session.completed: {
+  session_id: 'cs_test_a1gWFkU4D07BQZxNMn5tZIhc7eCfClUKOUEn0eaqKXOLUDjqPA2WZTNdMk',
+  payment_intent: 'pi_3S2XLb2O8MkMqWfo1ULKvBf2',
+  customer: null,
+  amount_total: 3000,
+  currency: 'usd',
+  payment_status: 'paid',
+  status: 'complete',
+  metadata: {},
+  customer_details: {
+    address: {
+      city: 'South San Francisco',
+      country: 'US',
+      line1: '354 Oyster Point Blvd',
+      line2: null,
+      postal_code: '94080',
+      state: 'CA'
+    },
+    email: 'stripe@example.com',
+    name: 'Jenny Rosen',
+    phone: null,
+    tax_exempt: 'none',
+    tax_ids: []
+  }
+}
+Creating order with data: {
+  user_id: '00000000-0000-0000-0000-000000000000',
+  stripe_payment_intent_id: 'pi_3S2XLb2O8MkMqWfo1ULKvBf2',
+  amount: 30,
+  currency: 'usd',
+  status: 'succeeded',
+  metadata: {
+    session_id: 'cs_test_a1gWFkU4D07BQZxNMn5tZIhc7eCfClUKOUEn0eaqKXOLUDjqPA2WZTNdMk',
+    customer_email: 'stripe@example.com',
+    product_id: undefined,
+    product_name: undefined,
+    is_anonymous: true
+  }
+}
+Order created successfully for checkout session cs_test_a1gWFkU4D07BQZxNMn5tZIhc7eCfClUKOUEn0eaqKXOLUDjqPA2WZTNdMk: [
+  {
+    id: '9966192f-111c-4058-852c-7291898bcf7a',
+    user_id: '00000000-0000-0000-0000-000000000000',
+    stripe_payment_intent_id: 'pi_3S2XLb2O8MkMqWfo1ULKvBf2',
+    amount: 30,
+    currency: 'usd',
+    status: 'succeeded',
+    metadata: {
+      session_id: 'cs_test_a1gWFkU4D07BQZxNMn5tZIhc7eCfClUKOUEn0eaqKXOLUDjqPA2WZTNdMk',
+      is_anonymous: true,
+      customer_email: 'stripe@example.com'
+    },
+    created_at: '2025-09-01T13:00:37.065227+00:00',
+    updated_at: '2025-09-01T13:00:37.065227+00:00'
+  }
+]
+ POST /api/webhooks 200 in 492ms
+PaymentIntent pi_3S2XLb2O8MkMqWfo1ULKvBf2 succeeded
+ POST /api/webhooks 200 in 617ms
+Unhandled event type: charge.updated
+ POST /api/webhooks 200 in 223ms
+ GET /api/get-orders?session_id=cs_test_a1gWFkU4D07BQZxNMn5tZIhc7eCfClUKOUEn0eaqKXOLUDjqPA2WZTNdMk 200 in 492ms
+ GET /api/get-orders?session_id=cs_test_a1gWFkU4D07BQZxNMn5tZIhc7eCfClUKOUEn0eaqKXOLUDjqPA2WZTNdMk 500 in 696ms
+ ✓ Compiled in 13ms
+Searching for session_id: cs_test_a1gWFkU4D07BQZxNMn5tZIhc7eCfClUKOUEn0eaqKXOLUDjqPA2WZTNdMk
+Found 0 orders for session_id: cs_test_a1gWFkU4D07BQZxNMn5tZIhc7eCfClUKOUEn0eaqKXOLUDjqPA2WZTNdMk
+ GET /api/get-orders?session_id=cs_test_a1gWFkU4D07BQZxNMn5tZIhc7eCfClUKOUEn0eaqKXOLUDjqPA2WZTNdMk 200 in 444ms
+ GET /api/get-orders 400 in 223ms
+ GET /api/get-orders 200 in 472ms
+Unhandled event type: product.created
+ POST /api/webhooks 200 in 274ms
+Unhandled event type: price.created
+ POST /api/webhooks 200 in 233ms
+Unhandled event type: charge.succeeded
+ POST /api/webhooks 200 in 230ms
+ POST /api/webhooks 200 in 221ms
+Processing checkout.session.completed: {
+  session_id: 'cs_test_a12voaOdWofftIQhRL7e8N3LZWvLyaxU4k0Lymz3HPZhxfWlIZD1arkmBo',
+  payment_intent: 'pi_3S2XMq2O8MkMqWfo1OELH7lf',
+  customer: null,
+  amount_total: 3000,
+  currency: 'usd',
+  payment_status: 'paid',
+  status: 'complete',
+  metadata: {},
+  customer_details: {
+    address: {
+      city: 'South San Francisco',
+      country: 'US',
+      line1: '354 Oyster Point Blvd',
+      line2: null,
+      postal_code: '94080',
+      state: 'CA'
+    },
+    email: 'stripe@example.com',
+    name: 'Jenny Rosen',
+    phone: null,
+    tax_exempt: 'none',
+    tax_ids: []
+  }
+}
+Creating order with data: {
+  user_id: '00000000-0000-0000-0000-000000000000',
+  stripe_payment_intent_id: 'pi_3S2XMq2O8MkMqWfo1OELH7lf',
+  amount: 30,
+  currency: 'usd',
+  status: 'succeeded',
+  metadata: {
+    session_id: 'cs_test_a12voaOdWofftIQhRL7e8N3LZWvLyaxU4k0Lymz3HPZhxfWlIZD1arkmBo',
+    customer_email: 'stripe@example.com',
+    product_id: undefined,
+    product_name: undefined,
+    is_anonymous: true
+  }
+}
+Error fetching existing order: {
+  code: 'PGRST116',
+  details: 'The result contains 0 rows',
+  hint: null,
+  message: 'Cannot coerce the result to a single JSON object'
+}
+ POST /api/webhooks 200 in 473ms
+Order created successfully for checkout session cs_test_a12voaOdWofftIQhRL7e8N3LZWvLyaxU4k0Lymz3HPZhxfWlIZD1arkmBo: [
+  {
+    id: '81949b1a-b9d9-426b-af6f-1f3e28453190',
+    user_id: '00000000-0000-0000-0000-000000000000',
+    stripe_payment_intent_id: 'pi_3S2XMq2O8MkMqWfo1OELH7lf',
+    amount: 30,
+    currency: 'usd',
+    status: 'succeeded',
+    metadata: {
+      session_id: 'cs_test_a12voaOdWofftIQhRL7e8N3LZWvLyaxU4k0Lymz3HPZhxfWlIZD1arkmBo',
+      is_anonymous: true,
+      customer_email: 'stripe@example.com'
+    },
+    created_at: '2025-09-01T13:01:53.90314+00:00',
+    updated_at: '2025-09-01T13:01:53.90314+00:00'
+  }
+]
+ POST /api/webhooks 200 in 481ms
+Unhandled event type: charge.updated
+ POST /api/webhooks 200 in 239ms
+Searching for session_id: cs_test_a12voaOdWofftIQhRL7e8N3LZWvLyaxU4k0Lymz3HPZhxfWlIZD1arkmBo
+Found 1 orders for session_id: cs_test_a12voaOdWofftIQhRL7e8N3LZWvLyaxU4k0Lymz3HPZhxfWlIZD1arkmBo
+ GET /api/get-orders?session_id=cs_test_a12voaOdWofftIQhRL7e8N3LZWvLyaxU4k0Lymz3HPZhxfWlIZD1arkmBo 200 in 478ms
+ GET /api/products 200 in 628ms
+ GET / 200 in 67ms
+ GET /favicon.ico?favicon.0b3bf435.ico 200 in 269ms
+ GET /api/products 200 in 1030ms
+ GET /api/products 200 in 401ms
+ POST /api/create-checkout-session 200 in 1415ms
+Unhandled event type: charge.succeeded
+ POST /api/webhooks 200 in 258ms
+Processing checkout.session.completed: {
+  session_id: 'cs_test_a1bIaKoTUJK1NJQWFe6Ymbp1FBCwKUOD6KvnDK8JCUbN4fLced2U7jjos8',
+  payment_intent: 'pi_3S2XNr2O8MkMqWfo0FMyccXt',
+  customer: null,
+  amount_total: 2999,
+  currency: 'usd',
+  payment_status: 'paid',
+  status: 'complete',
+  metadata: {
+    product_id: 'b2504ac2-8eea-4835-8ce9-db85c77d4298',
+    product_name: 'Pro Plan'
+  },
+  customer_details: {
+    address: {
+      city: null,
+      country: 'SG',
+      line1: null,
+      line2: null,
+      postal_code: null,
+      state: null
+    },
+    email: '541402349@qq.com',
+    name: 'NANGUANG ZHOU',
+    phone: null,
+    tax_exempt: 'none',
+    tax_ids: []
+  }
+}
+Creating order with data: {
+  user_id: '00000000-0000-0000-0000-000000000000',
+  stripe_payment_intent_id: 'pi_3S2XNr2O8MkMqWfo0FMyccXt',
+  amount: 29.99,
+  currency: 'usd',
+  status: 'succeeded',
+  metadata: {
+    session_id: 'cs_test_a1bIaKoTUJK1NJQWFe6Ymbp1FBCwKUOD6KvnDK8JCUbN4fLced2U7jjos8',
+    customer_email: '541402349@qq.com',
+    product_id: 'b2504ac2-8eea-4835-8ce9-db85c77d4298',
+    product_name: 'Pro Plan',
+    is_anonymous: true
+  }
+}
+ POST /api/webhooks 200 in 247ms
+Order created successfully for checkout session cs_test_a1bIaKoTUJK1NJQWFe6Ymbp1FBCwKUOD6KvnDK8JCUbN4fLced2U7jjos8: [
+  {
+    id: '8a8e419b-46fc-40ea-9b51-83ea716cd99c',
+    user_id: '00000000-0000-0000-0000-000000000000',
+    stripe_payment_intent_id: 'pi_3S2XNr2O8MkMqWfo0FMyccXt',
+    amount: 29.99,
+    currency: 'usd',
+    status: 'succeeded',
+    metadata: {
+      product_id: 'b2504ac2-8eea-4835-8ce9-db85c77d4298',
+      session_id: 'cs_test_a1bIaKoTUJK1NJQWFe6Ymbp1FBCwKUOD6KvnDK8JCUbN4fLced2U7jjos8',
+      is_anonymous: true,
+      product_name: 'Pro Plan',
+      customer_email: '541402349@qq.com'
+    },
+    created_at: '2025-09-01T13:02:58.403215+00:00',
+    updated_at: '2025-09-01T13:02:58.403215+00:00'
+  }
+]
+ POST /api/webhooks 200 in 502ms
+PaymentIntent pi_3S2XNr2O8MkMqWfo0FMyccXt succeeded
+ POST /api/webhooks 200 in 768ms
+Unhandled event type: charge.updated
+ POST /api/webhooks 200 in 252ms
+ GET /success?session_id=cs_test_a1bIaKoTUJK1NJQWFe6Ymbp1FBCwKUOD6KvnDK8JCUbN4fLced2U7jjos8 200 in 54ms
+Searching for session_id: cs_test_a1bIaKoTUJK1NJQWFe6Ymbp1FBCwKUOD6KvnDK8JCUbN4fLced2U7jjos8
+Found 1 orders for session_id: cs_test_a1bIaKoTUJK1NJQWFe6Ymbp1FBCwKUOD6KvnDK8JCUbN4fLced2U7jjos8
+ GET /api/get-orders?session_id=cs_test_a1bIaKoTUJK1NJQWFe6Ymbp1FBCwKUOD6KvnDK8JCUbN4fLced2U7jjos8 200 in 497ms
+Unhandled event type: payment_method.attached
+ POST /api/webhooks 200 in 234ms
+Unhandled event type: customer.created
+ POST /api/webhooks 200 in 225ms
+Unhandled event type: product.created
+ POST /api/webhooks 200 in 232ms
+Unhandled event type: plan.created
+ POST /api/webhooks 200 in 223ms
+Unhandled event type: price.created
+ POST /api/webhooks 200 in 221ms
+Unhandled event type: charge.succeeded
+ POST /api/webhooks 200 in 235ms
+Unhandled event type: customer.updated
+ POST /api/webhooks 200 in 227ms
+Error handling customer.subscription.created: RangeError: Invalid time value
+    at Date1.toISOString (<anonymous>)
+    at handleSubscriptionCreated (src/app/api/webhooks/route.ts:262:82)
+    at POST (src/app/api/webhooks/route.ts:48:17)
+  260 |         stripe_customer_id: subscription.customer,
+  261 |         status: subscription.status,
+> 262 |         current_period_start: new Date(subscription.current_period_start * 1000).toISOString(),
+      |                                                                                  ^
+  263 |         current_period_end: new Date(subscription.current_period_end * 1000).toISOString(),
+  264 |         cancel_at_period_end: subscription.cancel_at_period_end,
+  265 |       })
+ POST /api/webhooks 200 in 294ms
+ POST /api/webhooks 200 in 231ms
+Unhandled event type: invoice.created
+ POST /api/webhooks 200 in 223ms
+Error fetching existing order: {
+  code: 'PGRST116',
+  details: 'The result contains 0 rows',
+  hint: null,
+  message: 'Cannot coerce the result to a single JSON object'
+}
+ POST /api/webhooks 200 in 496ms
+Unhandled event type: invoice.finalized
+ POST /api/webhooks 200 in 223ms
+Unhandled event type: invoice.paid
+ POST /api/webhooks 200 in 222ms
+Unhandled event type: invoice.payment_succeeded
+ POST /api/webhooks 200 in 226ms
+Error handling customer.subscription.updated: RangeError: Invalid time value
+    at Date1.toISOString (<anonymous>)
+    at handleSubscriptionUpdated (src/app/api/webhooks/route.ts:284:82)
+    at POST (src/app/api/webhooks/route.ts:51:17)
+  282 |       .update({
+  283 |         status: subscription.status,
+> 284 |         current_period_start: new Date(subscription.current_period_start * 1000).toISOString(),
+      |                                                                                  ^
+  285 |         current_period_end: new Date(subscription.current_period_end * 1000).toISOString(),
+  286 |         cancel_at_period_end: subscription.cancel_at_period_end,
+  287 |       })
+ POST /api/webhooks 200 in 267ms
+Unhandled event type: invoice_payment.paid
+ POST /api/webhooks 200 in 240ms
